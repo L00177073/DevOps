@@ -1,4 +1,3 @@
-
 name: Java Unit Tests
 
 on:
@@ -27,3 +26,17 @@ jobs:
       - name: Run JUnit tests
         working-directory: Java-Multiplication-Testing
         run: mvn clean test
+
+      - name: Verify generated log file
+        working-directory: Java-Multiplication-Testing
+        run: |
+          test -f logs/multiplication.log
+          grep -F "Multiplication: 3 * 4 = 12" logs/multiplication.log
+          grep -F "Multiplication: 5 * 0 = 0" logs/multiplication.log
+
+      - name: Upload multiplication log
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplication-log
+          path: Java-Multiplication-Testing/logs/multiplication.log
+          if-no-files-found: error
