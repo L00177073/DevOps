@@ -48,7 +48,5 @@ The application uses Java's built-in java.util.logging library to record multipl
 
 -Exception handling for file creation errors.
 
-*Log File Location*
 
-Java-Multiplication-Testing/logs/multiplication.log
 
