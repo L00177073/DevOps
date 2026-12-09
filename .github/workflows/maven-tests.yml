@@ -40,3 +40,10 @@ jobs:
           name: multiplication-log
           path: Java-Multiplication-Testing/logs/multiplication.log
           if-no-files-found: error
+
+      - name: Upload JaCoCo coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-coverage-report
+          path: Java-Multiplication-Testing/target/site/jacoco/
+          if-no-files-found: error
